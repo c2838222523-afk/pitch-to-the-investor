@@ -13,6 +13,11 @@ The Investor, 77 out of 100: Zero of ten, stated plainly, is the first honest nu
 def main() -> None:
     assert ENTRY.strip() == ENTRY and ENTRY
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
+    # The exchange must stay whole: pitch, first score, hard question,
+    # answer, final score and last word.
+    for marker in ("Savepoint Audit.", "71 out of 100", "I answered:",
+                   "77 out of 100"):
+        assert marker in ENTRY, marker
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
